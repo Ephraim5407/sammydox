@@ -1,0 +1,114 @@
+:root {
+  /* ── Brand palette (anchored to AS globe emblem: Maritime Navy + Burnished Gold) ── */
+  --color-navy-950: #07172d;
+  --color-navy-900: #0b2240;
+  --color-navy-800: #153663;
+  --color-navy-700: #224b82;
+  --color-navy-200: #c8d4e6;
+  --color-navy-100: #e8eef7;
+  --color-navy-50:  #f4f7fb;
+
+  --color-gold-700: #8b5e00;
+  --color-gold-600: #b37900;
+  --color-gold-500: #d4940a;
+  --color-gold-400: #eaa91b;
+  --color-gold-300: #f4cc6b;
+  --color-gold-100: #fdf3d7;
+  --color-gold-50:  #fef9ec;
+
+  /* ── Architectural Neutrals ── */
+  --color-bg:            #f6f7fa;
+  --color-surface:       #ffffff;
+  --color-surface-2:     #f9fafc;
+  --color-surface-3:     #f1f4f8;
+  --color-border:        #e2e6ee;
+  --color-border-md:     #cbd3e0;
+  --color-border-strong: #9ba7bc;
+
+  --color-ink:               #0f172a;
+  --color-ink-2:             #1e293b;
+  --color-ink-muted:         #515e72;
+  --color-ink-subtle:        #64748b;
+  --color-ink-on-dark:       #f8fafc;
+  --color-ink-on-dark-2:     #cbd5e1;
+  --color-ink-on-dark-muted: #94a3b8;
+
+  /* ── Semantic ── */
+  --color-whatsapp:       #12804a;
+  --color-whatsapp-dark:  #0c6137;
+  --color-whatsapp-light: #e8f5ee;
+  --color-success:        #157347;
+  --color-warning:        #8a5a00;
+
+  /* ── Typography ── */
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-2xs:  0.6875rem;
+  --text-xs:   0.8125rem;
+  --text-sm:   0.9375rem;
+  --text-base: 1rem;
+  --text-md:   1.0625rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  clamp(1.375rem, 1.8vw, 1.75rem);
+  --text-3xl:  clamp(1.65rem, 2.4vw, 2.15rem);
+  --text-4xl:  clamp(1.95rem, 3vw, 2.65rem);
+  --text-hero: clamp(2.15rem, 3.6vw, 3.15rem);
+
+  --weight-normal:    400;
+  --weight-medium:    500;
+  --weight-semibold:  600;
+  --weight-bold:      700;
+  --weight-extrabold: 800;
+
+  /* ── Spacing ── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-7:  1.75rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ── Layout ── */
+  --container-max:    1220px;
+  --container-narrow: 800px;
+  --header-height:    70px;
+
+  /* ── Precision Radii ── */
+  --radius-xs:   3px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  20px;
+  --radius-full: 9999px;
+
+  /* ── Elevation & Shadows (restrained, crisp) ── */
+  --shadow-xs:    0 1px 2px rgba(7, 23, 45, 0.04);
+  --shadow-sm:    0 1px 3px rgba(7, 23, 45, 0.06), 0 1px 2px rgba(7, 23, 45, 0.04);
+  --shadow-md:    0 8px 24px rgba(7, 23, 45, 0.08), 0 2px 6px rgba(7, 23, 45, 0.04);
+  --shadow-lg:    0 16px 40px rgba(7, 23, 45, 0.12), 0 4px 12px rgba(7, 23, 45, 0.06);
+  --shadow-xl:    0 24px 64px rgba(7, 23, 45, 0.18), 0 8px 20px rgba(7, 23, 45, 0.08);
+  --shadow-inset: inset 0 1px 2px rgba(7, 23, 45, 0.06);
+  --shadow-gold:  0 4px 18px rgba(212, 148, 10, 0.24);
+  --shadow-navy:  0 6px 20px rgba(11, 34, 64, 0.22);
+
+  /* ── Motion ── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --duration-fast:  140ms;
+  --duration-base:  200ms;
+  --duration-slow:  320ms;
+}

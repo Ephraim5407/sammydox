@@ -1,0 +1,420 @@
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  FileCheck2,
+  Globe2,
+  Layers,
+  PackageCheck,
+  ShieldCheck,
+  Truck,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { PRODUCTS } from "../data/products";
+import { siteConfig } from "../config/site";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { buildOrganizationJsonLd } from "../lib/seo";
+import { Button } from "../components/ui/Button";
+import { SectionHeading } from "../components/ui/SectionHeading";
+import { ProductGrid } from "../components/products/ProductGrid";
+import { WhatsAppButton } from "../components/conversion/WhatsAppButton";
+import { EnquiryCTA } from "../components/conversion/EnquiryCTA";
+
+export function HomePage() {
+  useDocumentTitle({
+    title: siteConfig.seo.defaultTitle,
+    description: siteConfig.seo.defaultDescription,
+    path: "/",
+    ogImage: "/images/foton-view-c2-front.jpg",
+    jsonLd: buildOrganizationJsonLd(),
+  });
+
+  const featuredProducts = PRODUCTS.filter((product) => product.featured);
+
+  return (
+    <>
+      <section className="hero-executive" aria-labelledby="hero-heading">
+        <div className="container">
+          <div className="hero-executive__inner">
+            <div className="hero-executive__content">
+              <span className="eyebrow" style={{ color: "var(--color-gold-400)" }}>
+                RC {siteConfig.legal.rcNumber} · Lagos State, Nigeria
+              </span>
+              <h1 id="hero-heading" className="hero-executive__title">
+                Products sourced for businesses.{" "}
+                <span className="hero-executive__title-accent">
+                  Access made easier
+                </span>{" "}
+                for buyers.
+              </h1>
+              <p className="hero-executive__lead">
+                {siteConfig.name} is a registered Nigerian general-merchandise
+                and product importation enterprise — connecting reliable
+                sourcing with individual buyers, retailers, wholesalers, and
+                commercial distributors.
+              </p>
+
+              <div className="hero-executive__actions">
+                <Button as="link" to="/products" variant="gold" size="lg">
+                  <span>Explore Catalogue</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Button>
+                <WhatsAppButton
+                  intent="general"
+                  label="Start Direct Enquiry"
+                  ctaType="hero_whatsapp"
+                  variant="outline-light"
+                  size="lg"
+                />
+              </div>
+
+              <div
+                className="hero-executive__meta"
+                aria-label="Confirmed corporate details"
+              >
+                <div className="hero-executive__meta-item">
+                  <span className="hero-executive__meta-label">Corporate Status</span>
+                  <span className="hero-executive__meta-value">
+                    CAC Active · <span className="mono">RC {siteConfig.legal.rcNumber}</span>
+                  </span>
+                </div>
+                <div className="hero-executive__meta-item">
+                  <span className="hero-executive__meta-label">Primary Lines</span>
+                  <span className="hero-executive__meta-value">
+                    Vehicles, Footwear &amp; Merchandise
+                  </span>
+                </div>
+                <div className="hero-executive__meta-item">
+                  <span className="hero-executive__meta-label">Trade Channels</span>
+                  <span className="hero-executive__meta-value">
+                    Retail, Wholesale &amp; Import
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="hero-showcase" aria-label="Featured merchandise showcase">
+              <Link
+                to="/products/foton-view-c2-van"
+                className="hero-showcase__card hero-showcase__card--primary"
+              >
+                <div className="hero-showcase__media">
+                  <img
+                    src="/images/foton-view-c2-front.jpg"
+                    alt="White Foton View C2 commercial van"
+                    width={1280}
+                    height={854}
+                    fetchPriority="high"
+                  />
+                </div>
+                <div className="hero-showcase__caption">
+                  <div>
+                    <div className="hero-showcase__title">Foton View C2 Van</div>
+                    <div className="hero-showcase__sub">
+                      Commercial &amp; Passenger Fleet
+                    </div>
+                  </div>
+                  <span className="hero-showcase__code">01 / VEHICLES</span>
+                </div>
+              </Link>
+
+              <Link
+                to="/products/sat-passenger-tricycle"
+                className="hero-showcase__card"
+              >
+                <div className="hero-showcase__media">
+                  <img
+                    src="/images/sat-passenger-tricycle-orange.jpg"
+                    alt="SAT passenger tricycle with enclosed windshield and canopy"
+                    width={982}
+                    height={1039}
+                    loading="eager"
+                  />
+                </div>
+                <div className="hero-showcase__caption">
+                  <div>
+                    <div className="hero-showcase__title">SAT Passenger Tricycle</div>
+                  </div>
+                  <span className="hero-showcase__code">02</span>
+                </div>
+              </Link>
+
+              <Link
+                to="/products/hydraulic-tipping-cargo-tricycle"
+                className="hero-showcase__card"
+              >
+                <div className="hero-showcase__media">
+                  <img
+                    src="/images/cargo-dump-tricycle-side.jpg"
+                    alt="Blue three-wheeled cargo tricycle with steel dump bed"
+                    width={1080}
+                    height={790}
+                    loading="eager"
+                  />
+                </div>
+                <div className="hero-showcase__caption">
+                  <div>
+                    <div className="hero-showcase__title">Hydraulic Cargo Tricycle</div>
+                  </div>
+                  <span className="hero-showcase__code">03</span>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="trust-strip" aria-label="Corporate verification summary">
+        <div className="container">
+          <div className="trust-strip__grid">
+            <div className="trust-strip__item">
+              <ShieldCheck size={18} className="trust-strip__icon" aria-hidden="true" />
+              <div>
+                <div className="trust-strip__label">CAC Registration</div>
+                <div className="trust-strip__value mono">RC {siteConfig.legal.rcNumber}</div>
+              </div>
+            </div>
+            <div className="trust-strip__item">
+              <Building2 size={18} className="trust-strip__icon" aria-hidden="true" />
+              <div>
+                <div className="trust-strip__label">Company Structure</div>
+                <div className="trust-strip__value">Limited by Shares</div>
+              </div>
+            </div>
+            <div className="trust-strip__item">
+              <Globe2 size={18} className="trust-strip__icon" aria-hidden="true" />
+              <div>
+                <div className="trust-strip__label">Core Mandate</div>
+                <div className="trust-strip__value">Importation &amp; Distribution</div>
+              </div>
+            </div>
+            <div className="trust-strip__item">
+              <FileCheck2 size={18} className="trust-strip__icon" aria-hidden="true" />
+              <div>
+                <div className="trust-strip__label">Jurisdiction</div>
+                <div className="trust-strip__value">Lagos State, Nigeria</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="featured-heading">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Product Catalogue"
+            title="Featured Products & Merchandise"
+            subtitle="Explore key vehicles and merchandise from our active catalogue. Contact Sammydox directly for current unit availability, specifications, and commercial terms."
+            action={
+              <Button as="link" to="/products" variant="secondary">
+                View All Products ({PRODUCTS.length})
+              </Button>
+            }
+          />
+          <ProductGrid products={featuredProducts} columns={2} />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="pathways-heading">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Commercial Channels"
+            title="Structured trade pathways for every buyer"
+            subtitle="Whether you are purchasing a single unit, sourcing wholesale inventory for resale, or introducing international product lines into Nigeria."
+          />
+
+          <div className="grid-3">
+            <article className="pathway-card">
+              <div className="pathway-card__head">
+                <span className="pathway-card__index">01 · RETAIL &amp; DIRECT</span>
+                <div className="panel__icon" aria-hidden="true">
+                  <PackageCheck size={18} />
+                </div>
+              </div>
+              <h3 className="panel__title">Individual Buyers &amp; Retailers</h3>
+              <p className="panel__text">
+                Direct product discovery for single-unit purchases or shop
+                restocking with clear confirmation before ordering.
+              </p>
+              <ul className="clean-list">
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Direct confirmation of unit availability and specs</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Clear pickup or delivery coordination in Nigeria</span>
+                </li>
+              </ul>
+              <div className="pathway-card__actions">
+                <WhatsAppButton
+                  intent="product"
+                  label="Product Enquiry"
+                  ctaType="home_individual_whatsapp"
+                  variant="primary"
+                  size="sm"
+                />
+                <Button as="link" to="/products" variant="secondary" size="sm">
+                  Catalogue
+                </Button>
+              </div>
+            </article>
+
+            <article className="pathway-card">
+              <div className="pathway-card__head">
+                <span className="pathway-card__index">02 · WHOLESALE &amp; FLEET</span>
+                <div className="panel__icon" aria-hidden="true">
+                  <Truck size={18} />
+                </div>
+              </div>
+              <h3 className="panel__title">Wholesalers &amp; Distributors</h3>
+              <p className="panel__text">
+                Commercial volume supply, recurring inventory sourcing, and
+                multi-unit fleet discussions for Nigerian trade buyers.
+              </p>
+              <ul className="clean-list">
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Tailored bulk quotations by shipment &amp; volume</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Regional distribution &amp; dealer partnerships</span>
+                </li>
+              </ul>
+              <div className="pathway-card__actions">
+                <WhatsAppButton
+                  intent="wholesale"
+                  label="Wholesale Quote"
+                  ctaType="home_wholesale_whatsapp"
+                  variant="primary"
+                  size="sm"
+                />
+                <Button
+                  as="link"
+                  to="/wholesale-distribution"
+                  variant="secondary"
+                  size="sm"
+                >
+                  Trade Info
+                </Button>
+              </div>
+            </article>
+
+            <article className="pathway-card">
+              <div className="pathway-card__head">
+                <span className="pathway-card__index">03 · GLOBAL SOURCING</span>
+                <div className="panel__icon" aria-hidden="true">
+                  <Layers size={18} />
+                </div>
+              </div>
+              <h3 className="panel__title">Manufacturers &amp; Suppliers</h3>
+              <p className="panel__text">
+                Direct import partnerships for manufacturers, exporters, and
+                trade suppliers bringing lawful goods into the Nigerian market.
+              </p>
+              <ul className="clean-list">
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Direct importer review of catalogues &amp; MOQs</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Long-term Nigerian market distribution reach</span>
+                </li>
+              </ul>
+              <div className="pathway-card__actions">
+                <WhatsAppButton
+                  intent="supplier"
+                  label="Supplier Intro"
+                  ctaType="home_supplier_whatsapp"
+                  variant="primary"
+                  size="sm"
+                />
+                <Button
+                  as="link"
+                  to="/sourcing-importation"
+                  variant="secondary"
+                  size="sm"
+                >
+                  Import Scope
+                </Button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="trust-heading">
+        <div className="container">
+          <div className="registry-split">
+            <div className="prose">
+              <span className="eyebrow">Corporate Verification</span>
+              <h2 id="trust-heading" className="section-heading__title">
+                Registered Nigerian Business Standing
+              </h2>
+              <p>
+                {siteConfig.name} operates transparently as an incorporated
+                Nigerian private company limited by shares. The corporate
+                particulars opposite reflect the Corporate Affairs Commission
+                (CAC) status report supplied by the company owner.
+              </p>
+              <p>
+                {siteConfig.legal.principalActivitySummary}
+              </p>
+              <div style={{ paddingTop: "0.5rem" }}>
+                <Button as="link" to="/about" variant="secondary">
+                  Full Corporate Profile
+                </Button>
+              </div>
+            </div>
+
+            <table className="facts-table" aria-label="Registered corporate facts">
+              <tbody>
+                <tr>
+                  <th scope="row">Legal Name</th>
+                  <td>{siteConfig.name}</td>
+                </tr>
+                <tr>
+                  <th scope="row">RC Number</th>
+                  <td className="mono">{siteConfig.legal.rcNumber}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Company Type</th>
+                  <td>{siteConfig.legal.companyType}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Registration Date</th>
+                  <td className="mono">{siteConfig.legal.registrationDateDisplay}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Registered Address</th>
+                  <td>{siteConfig.legal.registeredAddress}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Official Email</th>
+                  <td>
+                    <a href={`mailto:${siteConfig.contact.email}`}>
+                      {siteConfig.contact.email}
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <EnquiryCTA
+        eyebrow="Direct Trade Desk"
+        title="Ready to discuss a unit purchase, wholesale order, or supply partnership?"
+        description="Connect directly with Sammydox Resources Nigeria Limited with your product category, quantity, or supplier proposal."
+        intent="general"
+        primaryLabel="Contact Trade Desk"
+        ctaType="home_bottom_whatsapp"
+        secondaryTo="/contact"
+        secondaryLabel="View Contact Information"
+      />
+    </>
+  );
+}
