@@ -1,7 +1,10 @@
 import { CheckCircle2 } from "lucide-react";
 import { siteConfig } from "../config/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { buildOrganizationJsonLd } from "../lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+} from "../lib/seo";
 import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { EnquiryCTA } from "../components/conversion/EnquiryCTA";
@@ -10,9 +13,17 @@ export function AboutPage() {
   useDocumentTitle({
     title: `About | ${siteConfig.name}`,
     description:
-      "Learn about Sammydox Resources Nigeria Limited, a Nigerian general-merchandise and importation company serving business and individual buyers.",
+      "Learn about Sammydox Resources Nigeria Limited (RC 9997683), a registered Nigerian general-merchandise and importation company serving business and individual buyers.",
     path: "/about",
-    jsonLd: buildOrganizationJsonLd(),
+    keywords:
+      "About Sammydox Resources Nigeria Limited, RC 9997683, CAC registered importer Nigeria, Lagos merchandise company",
+    jsonLd: [
+      buildOrganizationJsonLd(),
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+      ]),
+    ],
   });
 
   return (

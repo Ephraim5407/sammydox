@@ -83,6 +83,12 @@ export function SiteFooter() {
                   {siteConfig.legal.registeredAddress}
                 </p>
                 <p className="site-footer__meta">
+                  <strong>Phone &amp; WhatsApp:</strong>{" "}
+                  <a href={siteConfig.contact.phoneHref} className="site-footer__link mono">
+                    {siteConfig.contact.phoneDisplay}
+                  </a>
+                </p>
+                <p className="site-footer__meta">
                   <strong>Official Email:</strong>{" "}
                   <a
                     href={`mailto:${siteConfig.contact.email}`}

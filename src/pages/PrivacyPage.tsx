@@ -1,5 +1,6 @@
 import { siteConfig } from "../config/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { buildBreadcrumbJsonLd } from "../lib/seo";
 import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
 
 export function PrivacyPage() {
@@ -10,6 +11,10 @@ export function PrivacyPage() {
     description:
       "Privacy notice explaining how the Sammydox Resources Nigeria Limited website handles enquiries and external links.",
     path: "/privacy",
+    jsonLd: buildBreadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Privacy Notice", path: "/privacy" },
+    ]),
   });
 
   return (

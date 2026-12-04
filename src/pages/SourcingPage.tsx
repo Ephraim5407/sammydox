@@ -1,6 +1,10 @@
 import { CheckCircle2, Globe2, Handshake, Ship } from "lucide-react";
 import { siteConfig } from "../config/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+} from "../lib/seo";
 import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { WhatsAppButton } from "../components/conversion/WhatsAppButton";
@@ -12,6 +16,15 @@ export function SourcingPage() {
     description:
       "Sammydox Resources Nigeria Limited imports products into Nigeria and welcomes enquiries from manufacturers, exporters, and international suppliers.",
     path: "/sourcing-importation",
+    keywords:
+      "Nigeria product importation, international suppliers Nigeria, manufacturer export Nigeria, Sammydox sourcing",
+    jsonLd: [
+      buildOrganizationJsonLd(),
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Sourcing & Importation", path: "/sourcing-importation" },
+      ]),
+    ],
   });
 
   return (

@@ -6,6 +6,7 @@ import {
   Globe2,
   Layers,
   PackageCheck,
+  Phone,
   ShieldCheck,
   Truck,
 } from "lucide-react";
@@ -13,12 +14,39 @@ import { Link } from "react-router-dom";
 import { PRODUCTS } from "../data/products";
 import { siteConfig } from "../config/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { buildOrganizationJsonLd } from "../lib/seo";
+import {
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildWebSiteJsonLd,
+} from "../lib/seo";
 import { Button } from "../components/ui/Button";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { ProductGrid } from "../components/products/ProductGrid";
 import { WhatsAppButton } from "../components/conversion/WhatsAppButton";
 import { EnquiryCTA } from "../components/conversion/EnquiryCTA";
+
+const HOME_FAQS = [
+  {
+    question: "Is Sammydox Resources Nigeria Limited a registered Nigerian company?",
+    answer:
+      "Yes. Sammydox Resources Nigeria Limited is a Private Company Limited by Shares registered with the Corporate Affairs Commission (CAC) under RC Number 9997683, with its registered corporate office in Oko-Afo, Lagos State, Nigeria.",
+  },
+  {
+    question: "How can I enquire about product pricing, specs, or availability?",
+    answer:
+      "You can call or message our trade desk directly on +33 6 45 08 61 72 via phone or WhatsApp, or email SAMMYDOX@HOTMAIL.COM. Every product page also includes a prefilled enquiry button.",
+  },
+  {
+    question: "Does Sammydox supply both individual buyers and wholesale distributors?",
+    answer:
+      "Yes. We work with individual buyers purchasing single units as well as retailers, wholesalers, fleet operators, and regional distributors across Nigeria.",
+  },
+  {
+    question: "Can international manufacturers and exporters supply products to Sammydox?",
+    answer:
+      "Yes. Sammydox actively imports lawful commercial merchandise into Nigeria and welcomes direct introductions from manufacturers, exporters, and trade representatives.",
+  },
+];
 
 export function HomePage() {
   useDocumentTitle({
@@ -26,7 +54,14 @@ export function HomePage() {
     description: siteConfig.seo.defaultDescription,
     path: "/",
     ogImage: "/images/foton-view-c2-front.jpg",
-    jsonLd: buildOrganizationJsonLd(),
+    ogImageAlt: "Foton View C2 commercial van and Sammydox Nigeria merchandise",
+    keywords:
+      "Sammydox Resources Nigeria Limited, RC 9997683, general merchandise Nigeria, product importation Lagos, SAT passenger tricycle, hydraulic cargo tricycle, Foton View C2 van, wholesale Nigeria",
+    jsonLd: [
+      buildOrganizationJsonLd(),
+      buildWebSiteJsonLd(),
+      buildFaqJsonLd(HOME_FAQS),
+    ],
   });
 
   const featuredProducts = PRODUCTS.filter((product) => product.featured);
@@ -61,11 +96,19 @@ export function HomePage() {
                 </Button>
                 <WhatsAppButton
                   intent="general"
-                  label="Start Direct Enquiry"
+                  label="WhatsApp Trade Desk"
                   ctaType="hero_whatsapp"
-                  variant="outline-light"
+                  variant="whatsapp"
                   size="lg"
                 />
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="btn btn--outline-light btn--lg"
+                  aria-label={`Call Sammydox on ${siteConfig.contact.phoneDisplay}`}
+                >
+                  <Phone size={16} aria-hidden="true" />
+                  <span className="mono">{siteConfig.contact.phoneDisplay}</span>
+                </a>
               </div>
 
               <div
@@ -79,9 +122,9 @@ export function HomePage() {
                   </span>
                 </div>
                 <div className="hero-executive__meta-item">
-                  <span className="hero-executive__meta-label">Primary Lines</span>
-                  <span className="hero-executive__meta-value">
-                    Vehicles, Footwear &amp; Merchandise
+                  <span className="hero-executive__meta-label">Direct Phone &amp; WhatsApp</span>
+                  <span className="hero-executive__meta-value mono">
+                    {siteConfig.contact.phoneDisplay}
                   </span>
                 </div>
                 <div className="hero-executive__meta-item">
@@ -388,6 +431,14 @@ export function HomePage() {
                   <td className="mono">{siteConfig.legal.registrationDateDisplay}</td>
                 </tr>
                 <tr>
+                  <th scope="row">Phone &amp; WhatsApp</th>
+                  <td>
+                    <a href={siteConfig.contact.phoneHref} className="mono">
+                      {siteConfig.contact.phoneDisplay}
+                    </a>
+                  </td>
+                </tr>
+                <tr>
                   <th scope="row">Registered Address</th>
                   <td>{siteConfig.legal.registeredAddress}</td>
                 </tr>
@@ -405,15 +456,33 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="section" aria-labelledby="faq-heading">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Common Questions"
+            title="Frequently Asked Questions"
+            subtitle="Key information on corporate registration, direct purchasing, wholesale supply, and reaching Sammydox."
+          />
+          <div className="faq-grid">
+            {HOME_FAQS.map((item) => (
+              <article key={item.question} className="faq-item">
+                <h3 className="faq-item__q">{item.question}</h3>
+                <p className="faq-item__a">{item.answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <EnquiryCTA
         eyebrow="Direct Trade Desk"
         title="Ready to discuss a unit purchase, wholesale order, or supply partnership?"
-        description="Connect directly with Sammydox Resources Nigeria Limited with your product category, quantity, or supplier proposal."
+        description={`Call or message ${siteConfig.contact.phoneDisplay} directly, or send your product category and volume details to our trade desk.`}
         intent="general"
-        primaryLabel="Contact Trade Desk"
+        primaryLabel="WhatsApp Trade Desk"
         ctaType="home_bottom_whatsapp"
         secondaryTo="/contact"
-        secondaryLabel="View Contact Information"
+        secondaryLabel="All Contact Options"
       />
     </>
   );

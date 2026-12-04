@@ -1,21 +1,29 @@
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { getConfiguredSocialLinks, siteConfig } from "../config/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { buildOrganizationJsonLd } from "../lib/seo";
-import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
 import {
-  WhatsAppButton,
-  WhatsAppConfigNotice,
-} from "../components/conversion/WhatsAppButton";
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+} from "../lib/seo";
+import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
+import { WhatsAppButton } from "../components/conversion/WhatsAppButton";
 import { SocialLinks } from "../components/ui/SocialLinks";
 
 export function ContactPage() {
   useDocumentTitle({
     title: `Contact | ${siteConfig.name}`,
     description:
-      "Contact Sammydox Resources Nigeria Limited for product enquiries, wholesale quotations, distribution discussions, or supplier introductions.",
+      "Contact Sammydox Resources Nigeria Limited by phone (+33 6 45 08 61 72), WhatsApp, or email for product enquiries, wholesale quotations, and supplier introductions.",
     path: "/contact",
-    jsonLd: buildOrganizationJsonLd(),
+    keywords:
+      "Contact Sammydox, Sammydox phone number, Sammydox WhatsApp, +33 6 45 08 61 72, SAMMYDOX@HOTMAIL.COM, Lagos Nigeria",
+    jsonLd: [
+      buildOrganizationJsonLd(),
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Contact", path: "/contact" },
+      ]),
+    ],
   });
 
   const socialLinks = getConfiguredSocialLinks();
@@ -28,8 +36,9 @@ export function ContactPage() {
           <span className="eyebrow">Direct Contact</span>
           <h1 className="page-header__title">Contact Sammydox</h1>
           <p className="page-header__lead">
-            Select the enquiry channel that matches your request so your
-            message reaches our trade desk with clear commercial context.
+            Reach our trade desk directly by phone, WhatsApp, or email. Select
+            the enquiry pathway below so your message arrives with clear
+            commercial context.
           </p>
         </div>
       </section>
@@ -44,7 +53,7 @@ export function ContactPage() {
               <div>
                 <h2 className="panel__title">Direct Trade Desk</h2>
                 <p className="panel__text">
-                  Choose an enquiry category to open a prefilled draft:
+                  Choose an enquiry category to message us on WhatsApp:
                 </p>
               </div>
             </div>
@@ -61,9 +70,9 @@ export function ContactPage() {
                 </div>
                 <WhatsAppButton
                   intent="product"
-                  label="Enquire"
+                  label="WhatsApp"
                   size="sm"
-                  variant="primary"
+                  variant="whatsapp"
                   ctaType="contact_product_whatsapp"
                 />
               </div>
@@ -122,11 +131,47 @@ export function ContactPage() {
                 />
               </div>
             </div>
-
-            <WhatsAppConfigNotice />
           </article>
 
           <div style={{ display: "grid", gap: "1.5rem", alignContent: "start" }}>
+            <article className="panel">
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                <div className="panel__icon" aria-hidden="true">
+                  <Phone size={18} />
+                </div>
+                <h2 className="panel__title">Direct Phone &amp; WhatsApp</h2>
+              </div>
+              <p className="panel__text">
+                Call directly or open a WhatsApp chat for immediate product,
+                wholesale, and supplier enquiries:
+              </p>
+              <p>
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="mono"
+                  style={{ fontWeight: 700, fontSize: "var(--text-lg)", color: "var(--color-navy-950)" }}
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              </p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="btn btn--primary btn--sm"
+                >
+                  <Phone size={15} aria-hidden="true" />
+                  <span>Call Now</span>
+                </a>
+                <WhatsAppButton
+                  intent="general"
+                  label="Message on WhatsApp"
+                  size="sm"
+                  variant="whatsapp"
+                  ctaType="contact_direct_whatsapp"
+                />
+              </div>
+            </article>
+
             <article className="panel">
               <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
                 <div className="panel__icon" aria-hidden="true">

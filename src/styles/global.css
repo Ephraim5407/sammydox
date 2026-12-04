@@ -1697,3 +1697,190 @@ button, input, textarea, select {
   color: var(--color-navy-900);
   font-weight: var(--weight-semibold);
 }
+
+/* ============================================================
+   BRAND LOGO LOADER (Executive Architectural Preloader)
+   ============================================================ */
+.brand-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+}
+
+.brand-loader--overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: #07172d;
+  color: #ffffff;
+  opacity: 1;
+  transition: opacity 280ms var(--ease-out), visibility 280ms var(--ease-out);
+}
+
+.brand-loader--closing {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.brand-loader--closing .brand-loader__core {
+  transform: translateY(-4px);
+}
+
+.brand-loader--page {
+  position: relative;
+  min-height: 44vh;
+  background: var(--color-bg);
+  color: var(--color-navy-950);
+}
+
+.brand-loader__top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 9999;
+  background: linear-gradient(90deg, var(--color-navy-900), var(--color-gold-400), var(--color-navy-900));
+  background-size: 200% 100%;
+  animation: sammydoxTopSweep 1.2s ease-in-out infinite;
+}
+
+.brand-loader__core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  transition: transform 280ms var(--ease-out);
+}
+
+.brand-loader__lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-loader__logo-frame {
+  width: 56px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid rgba(11, 34, 64, 0.12);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.brand-loader__logo {
+  width: 46px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brand-loader__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.brand-loader__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: var(--weight-extrabold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.brand-loader--overlay .brand-loader__name { color: #ffffff; }
+.brand-loader--page .brand-loader__name { color: var(--color-navy-950); }
+
+.brand-loader__sub {
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.brand-loader--overlay .brand-loader__sub { color: var(--color-ink-on-dark-muted); }
+.brand-loader--page .brand-loader__sub { color: var(--color-ink-muted); }
+
+.brand-loader__progress-track {
+  position: relative;
+  width: 210px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.brand-loader--overlay .brand-loader__progress-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.brand-loader--page .brand-loader__progress-track {
+  background: var(--color-border);
+}
+
+.brand-loader__progress-bar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 45%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-gold-500), var(--color-gold-300));
+  animation: sammydoxProgressSweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.brand-loader--page .brand-loader__progress-bar {
+  background: linear-gradient(90deg, var(--color-navy-900), var(--color-gold-500));
+}
+
+@keyframes sammydoxProgressSweep {
+  0%   { transform: translateX(-110%); }
+  100% { transform: translateX(240%); }
+}
+
+@keyframes sammydoxTopSweep {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   FAQ ACCORDION / GRID
+   ============================================================ */
+.faq-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 768px) {
+  .faq-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+}
+
+.faq-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.faq-item__q {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-navy-950);
+  line-height: 1.35;
+}
+
+.faq-item__a {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  line-height: 1.65;
+}

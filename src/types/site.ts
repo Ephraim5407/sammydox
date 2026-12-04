@@ -32,6 +32,8 @@ export interface SiteConfig {
   };
   contact: {
     email: string;
+    phoneDisplay: string;
+    phoneHref: string;
     whatsappNumber: string;
     whatsappFallbackUrl: string;
   };

@@ -102,10 +102,16 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
           <span className="mobile-nav-footer__label">Direct Business Enquiry</span>
           <WhatsAppButton
             intent="general"
-            label="Send Direct Enquiry"
+            label="WhatsApp Sammydox"
             variant="primary"
             ctaType="mobile_nav_whatsapp"
           />
+          <a
+            href={siteConfig.contact.phoneHref}
+            className="btn btn--secondary btn--sm"
+          >
+            Call {siteConfig.contact.phoneDisplay}
+          </a>
           <p style={{ fontSize: "var(--text-xs)", color: "var(--color-ink-muted)" }}>
             RC {siteConfig.legal.rcNumber} · {siteConfig.contact.email}
           </p>

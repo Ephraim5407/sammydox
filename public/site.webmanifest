@@ -1,0 +1,17 @@
+{
+  "name": "Sammydox Resources Nigeria Limited",
+  "short_name": "Sammydox",
+  "description": "Nigerian general-merchandise and importation company (RC 9997683) serving individual buyers, retailers, wholesalers, fleet operators, and suppliers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07172d",
+  "theme_color": "#07172d",
+  "icons": [
+    {
+      "src": "/images/sammydox-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

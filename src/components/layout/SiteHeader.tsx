@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Mail, MapPin, Menu, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, Menu, Phone, ShieldCheck } from "lucide-react";
 import { MAIN_NAVIGATION } from "../../data/navigation";
 import { siteConfig } from "../../config/site";
 import { WhatsAppButton } from "../conversion/WhatsAppButton";
@@ -28,6 +28,13 @@ export function SiteHeader() {
               <MapPin size={13} aria-hidden="true" />
               <span>Lagos State, Nigeria</span>
             </span>
+            <a
+              href={siteConfig.contact.phoneHref}
+              className="utility-bar__item"
+            >
+              <Phone size={13} aria-hidden="true" />
+              <span className="mono">{siteConfig.contact.phoneDisplay}</span>
+            </a>
             <a
               href={`mailto:${siteConfig.contact.email}`}
               className="utility-bar__item"

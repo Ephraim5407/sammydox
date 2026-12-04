@@ -1,6 +1,10 @@
 import { CheckCircle2, Layers, Store, Truck } from "lucide-react";
 import { siteConfig } from "../config/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+} from "../lib/seo";
 import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { Button } from "../components/ui/Button";
@@ -11,8 +15,17 @@ export function WholesalePage() {
   useDocumentTitle({
     title: `Wholesale & Distribution | ${siteConfig.name}`,
     description:
-      "Discuss wholesale product supply, retail restocking, and distribution opportunities in Nigeria with Sammydox Resources Nigeria Limited.",
+      "Discuss wholesale product supply, retail restocking, fleet vehicles, and distribution opportunities in Nigeria with Sammydox Resources Nigeria Limited.",
     path: "/wholesale-distribution",
+    keywords:
+      "wholesale distribution Nigeria, bulk merchandise Lagos, fleet vehicle supply Nigeria, Sammydox wholesale",
+    jsonLd: [
+      buildOrganizationJsonLd(),
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Wholesale & Distribution", path: "/wholesale-distribution" },
+      ]),
+    ],
   });
 
   return (

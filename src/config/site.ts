@@ -27,7 +27,9 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     email: (env.VITE_CONTACT_EMAIL as string | undefined)?.trim() || "SAMMYDOX@HOTMAIL.COM",
-    whatsappNumber: (env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() || "",
+    phoneDisplay: "+33 6 45 08 61 72",
+    phoneHref: "tel:+33645086172",
+    whatsappNumber: (env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() || "33645086172",
     whatsappFallbackUrl: "/contact",
   },
   social: {

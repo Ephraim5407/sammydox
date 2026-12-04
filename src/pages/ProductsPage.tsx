@@ -1,7 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { PRODUCT_CATEGORIES, PRODUCTS } from "../data/products";
 import { siteConfig } from "../config/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import {
+  buildBreadcrumbJsonLd,
+  buildItemListJsonLd,
+  buildOrganizationJsonLd,
+} from "../lib/seo";
 import { trackEvent } from "../lib/analytics";
 import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
 import { ProductFilters } from "../components/products/ProductFilters";
@@ -11,14 +17,27 @@ import { Button } from "../components/ui/Button";
 import { EnquiryCTA } from "../components/conversion/EnquiryCTA";
 
 export function ProductsPage() {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") ?? "");
   const [selectedCategory, setSelectedCategory] = useState("all");
 
   useDocumentTitle({
     title: `Products | ${siteConfig.name}`,
     description:
-      "Browse products and general merchandise from Sammydox Resources Nigeria Limited and send a direct enquiry for availability and details.",
+      "Browse commercial vehicles, passenger and cargo tricycles, footwear, and branded merchandise from Sammydox Resources Nigeria Limited. Enquire directly on WhatsApp or +33 6 45 08 61 72.",
     path: "/products",
+    ogImage: "/images/foton-view-c2-front.jpg",
+    ogImageAlt: "Sammydox Nigeria product catalogue including Foton View C2 van and SAT tricycles",
+    keywords:
+      "Sammydox products, SAT passenger tricycle Nigeria, hydraulic cargo tricycle, Foton View C2 van Nigeria, wholesale footwear Lagos",
+    jsonLd: [
+      buildOrganizationJsonLd(),
+      buildItemListJsonLd(PRODUCTS),
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Products", path: "/products" },
+      ]),
+    ],
   });
 
   const filteredProducts = useMemo(() => {

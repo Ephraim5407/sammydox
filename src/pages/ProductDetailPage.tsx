@@ -4,7 +4,11 @@ import { ArrowLeft, Info } from "lucide-react";
 import { getProductBySlug, getRelatedProducts } from "../data/products";
 import { siteConfig } from "../config/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { buildProductJsonLd } from "../lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildOrganizationJsonLd,
+  buildProductJsonLd,
+} from "../lib/seo";
 import { trackEvent } from "../lib/analytics";
 import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
 import { ProductGallery } from "../components/products/ProductGallery";
@@ -34,8 +38,23 @@ export function ProductDetailPage() {
       `Enquire with ${siteConfig.name} for confirmed product details, availability, and pricing.`,
     path: product ? `/products/${product.slug}` : `/products/${slug}`,
     ogImage: product?.image,
-    robots: product ? "index, follow" : "noindex, follow",
-    jsonLd: product ? buildProductJsonLd(product) : null,
+    ogImageAlt: product?.imageAlt,
+    ogType: product ? "product" : "website",
+    keywords: product
+      ? `${product.name}, ${product.category}, Sammydox Nigeria, ${siteConfig.shortName}`
+      : undefined,
+    robots: product ? "index, follow, max-image-preview:large" : "noindex, follow",
+    jsonLd: product
+      ? [
+          buildOrganizationJsonLd(),
+          buildProductJsonLd(product),
+          buildBreadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+            { name: product.name, path: `/products/${product.slug}` },
+          ]),
+        ]
+      : null,
   });
 
   useEffect(() => {

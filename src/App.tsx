@@ -1,7 +1,8 @@
-import { Suspense, lazy, useEffect } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { SiteHeader } from "./components/layout/SiteHeader";
 import { SiteFooter } from "./components/layout/SiteFooter";
+import { BrandLoader } from "./components/ui/BrandLoader";
 
 const HomePage = lazy(() =>
   import("./pages/HomePage").then((m) => ({ default: m.HomePage }))
@@ -43,26 +44,49 @@ function ScrollToTop() {
   return null;
 }
 
-function PageLoadingFallback() {
-  return (
-    <div className="section">
-      <div className="container">
-        <p style={{ color: "var(--color-ink-muted)" }}>Loading page...</p>
-      </div>
-    </div>
-  );
-}
-
 export function App() {
+  const [preloaderState, setPreloaderState] = useState<"visible" | "closing" | "done">(() => {
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return "done";
+    }
+    return "visible";
+  });
+
+  useEffect(() => {
+    if (preloaderState !== "visible") {
+      return;
+    }
+
+    const fadeTimer = window.setTimeout(() => {
+      setPreloaderState("closing");
+    }, 480);
+
+    const removeTimer = window.setTimeout(() => {
+      setPreloaderState("done");
+    }, 760);
+
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(removeTimer);
+    };
+  }, [preloaderState]);
+
   return (
     <BrowserRouter>
       <ScrollToTop />
+      {preloaderState !== "done" && (
+        <BrandLoader
+          variant="overlay"
+          closing={preloaderState === "closing"}
+          label="Initialising trade portal"
+        />
+      )}
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
       <SiteHeader />
       <main id="main-content">
-        <Suspense fallback={<PageLoadingFallback />}>
+        <Suspense fallback={<BrandLoader variant="page" label="Loading page" />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
