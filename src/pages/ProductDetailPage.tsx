@@ -8,6 +8,7 @@ import {
   buildBreadcrumbJsonLd,
   buildOrganizationJsonLd,
   buildProductJsonLd,
+  buildVideoObjectsJsonLd,
 } from "../lib/seo";
 import { trackEvent } from "../lib/analytics";
 import { Breadcrumbs } from "../components/navigation/Breadcrumbs";
@@ -54,6 +55,9 @@ export function ProductDetailPage() {
             { name: "Products", path: "/products" },
             { name: product.name, path: `/products/${product.slug}` },
           ]),
+          ...(product.slug === "sat-passenger-tricycle"
+            ? buildVideoObjectsJsonLd()
+            : []),
         ]
       : null,
   });

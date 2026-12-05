@@ -188,3 +188,47 @@ export function buildFaqJsonLd(
     })),
   };
 }
+
+export function buildVideoObjectsJsonLd(): Array<Record<string, unknown>> {
+  const origin = getCanonicalOrigin() || "https://www.sammydox.com";
+  const videos = [
+    {
+      name: "SAT Passenger Tricycle (Keke) Walkaround Inspection — Sammydox Nigeria",
+      description:
+        "Walkaround video of yellow SAT passenger tricycle (Keke) imported by Sammydox Resources Nigeria Limited showing windshield, canopy, and passenger cabin.",
+      contentUrl: `${origin}/videos/keke-inspection-1.mp4`,
+      thumbnailUrl: `${origin}/images/sat-passenger-tricycle-yellow-factory.jpg`,
+    },
+    {
+      name: "Yellow SAT Passenger Tricycle Factory Floor Inspection",
+      description:
+        "Factory floor quality inspection and cabin check of commercial yellow SAT passenger tricycles before shipment to Nigeria.",
+      contentUrl: `${origin}/videos/keke-inspection-2.mp4`,
+      thumbnailUrl: `${origin}/images/sat-passenger-tricycle-warehouse.jpg`,
+    },
+    {
+      name: "Warehouse Fleet & Commercial Tricycle Stock Lineup",
+      description:
+        "Warehouse lineup of yellow SAT passenger tricycles and cargo tricycles available for wholesale, fleet, and retail buyers in Nigeria.",
+      contentUrl: `${origin}/videos/keke-inspection-3.mp4`,
+      thumbnailUrl: `${origin}/images/sat-passenger-tricycle-warehouse.jpg`,
+    },
+    {
+      name: "Commercial SAT Tricycle Mobility & Body Finish Demo",
+      description:
+        "Detailed commercial demonstration of yellow SAT passenger tricycle body panels, tyres, and canopy build.",
+      contentUrl: `${origin}/videos/keke-inspection-4.mp4`,
+      thumbnailUrl: `${origin}/images/sat-passenger-tricycle-yellow-factory.jpg`,
+    },
+  ];
+
+  return videos.map((v) => ({
+    "@type": "VideoObject",
+    name: v.name,
+    description: v.description,
+    thumbnailUrl: [v.thumbnailUrl],
+    contentUrl: v.contentUrl,
+    uploadDate: "2026-12-05T00:00:00+01:00",
+    publisher: { "@id": `${origin}/#organization` },
+  }));
+}

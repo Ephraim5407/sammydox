@@ -1,9 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+  xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
+>
   <url>
     <loc>https://www.sammydox.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/foton-view-c2-front.jpg</image:loc>
+      <image:title>Foton View C2 Van — Sammydox Nigeria</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/sat-passenger-tricycle-yellow-factory.jpg</image:loc>
+      <image:title>Yellow SAT Passenger Tricycle (Keke) — Nigeria Import</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/cargo-dump-tricycle-side.jpg</image:loc>
+      <image:title>Hydraulic Tipping Cargo Tricycle — Sammydox Nigeria</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.sammydox.com/images/sat-passenger-tricycle-yellow-factory.jpg</video:thumbnail_loc>
+      <video:title>SAT Passenger Tricycle (Keke) Walkaround Inspection</video:title>
+      <video:description>Walkaround video of yellow SAT passenger tricycle (Keke) imported into Nigeria by Sammydox Resources Nigeria Limited.</video:description>
+      <video:content_loc>https://www.sammydox.com/videos/keke-inspection-1.mp4</video:content_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.sammydox.com/images/sat-passenger-tricycle-warehouse.jpg</video:thumbnail_loc>
+      <video:title>Yellow SAT Passenger Tricycle Factory Floor Inspection</video:title>
+      <video:description>Factory floor quality inspection of commercial yellow SAT passenger tricycles before shipment to Nigeria.</video:description>
+      <video:content_loc>https://www.sammydox.com/videos/keke-inspection-2.mp4</video:content_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.sammydox.com/images/sat-passenger-tricycle-warehouse.jpg</video:thumbnail_loc>
+      <video:title>Warehouse Fleet &amp; Commercial Tricycle Stock Lineup</video:title>
+      <video:description>Warehouse lineup of yellow SAT passenger tricycles and cargo tricycles available for wholesale and fleet buyers in Nigeria.</video:description>
+      <video:content_loc>https://www.sammydox.com/videos/keke-inspection-3.mp4</video:content_loc>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://www.sammydox.com/images/sat-passenger-tricycle-yellow-factory.jpg</video:thumbnail_loc>
+      <video:title>Commercial SAT Tricycle Mobility &amp; Body Finish Demo</video:title>
+      <video:description>Detailed commercial demonstration of yellow SAT passenger tricycle body panels, tyres, and canopy build.</video:description>
+      <video:content_loc>https://www.sammydox.com/videos/keke-inspection-4.mp4</video:content_loc>
+    </video:video>
   </url>
   <url>
     <loc>https://www.sammydox.com/products/</loc>
@@ -34,36 +76,86 @@
     <loc>https://www.sammydox.com/products/sat-passenger-tricycle/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/sat-passenger-tricycle-yellow-factory.jpg</image:loc>
+      <image:title>Yellow SAT Passenger Tricycle (Keke)</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/sat-passenger-tricycle-warehouse.jpg</image:loc>
+      <image:title>Yellow SAT Passenger Tricycles Warehouse Stock</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/sat-passenger-tricycle-yellow-front.jpg</image:loc>
+      <image:title>Yellow SAT Passenger Tricycle Front Grille</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.sammydox.com/images/sat-passenger-tricycle-yellow-factory.jpg</video:thumbnail_loc>
+      <video:title>SAT Passenger Tricycle (Keke) Walkaround Inspection</video:title>
+      <video:description>Walkaround video of yellow SAT passenger tricycle (Keke) imported into Nigeria by Sammydox.</video:description>
+      <video:content_loc>https://www.sammydox.com/videos/keke-inspection-1.mp4</video:content_loc>
+    </video:video>
   </url>
   <url>
     <loc>https://www.sammydox.com/products/hydraulic-tipping-cargo-tricycle/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/cargo-dump-tricycle-side.jpg</image:loc>
+      <image:title>Hydraulic Tipping Cargo Tricycle Side View</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/cargo-dump-tricycle-tipping-side.jpg</image:loc>
+      <image:title>Hydraulic Tipping Cargo Tricycle Raised Bed</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.sammydox.com/products/foton-view-c2-van/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.sammydox.com/products/assorted-footwear-lot/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/foton-view-c2-front.jpg</image:loc>
+      <image:title>Foton View C2 Commercial Van Front View</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/foton-view-c2-rear.jpg</image:loc>
+      <image:title>Foton View C2 Commercial Van Rear View</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.sammydox.com/products/tricycle-tyres-spare-parts/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/tricycle-tyres-pallet.jpg</image:loc>
+      <image:title>Commercial Tricycle Tyres on Warehouse Pallets</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.sammydox.com/products/assorted-footwear-lot/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/footwear-assorted-display.jpg</image:loc>
+      <image:title>Assorted Footwear &amp; Sneakers Wholesale Lot</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.sammydox.com/products/sat-keke-branded-cap/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/sat-keke-cap-right.jpg</image:loc>
+      <image:title>SAT Keke Branded Cap</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.sammydox.com/products/sat-keke-branded-apparel/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://www.sammydox.com/images/sat-keke-polo-gold.jpg</image:loc>
+      <image:title>SAT Keke Branded Polo &amp; T-Shirts</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.sammydox.com/privacy/</loc>

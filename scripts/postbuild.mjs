@@ -196,6 +196,49 @@ const PRODUCTS_DATA = [
   },
 ];
 
+const VIDEO_OBJECTS_JSONLD = [
+  {
+    "@type": "VideoObject",
+    name: "SAT Passenger Tricycle (Keke) Walkaround Inspection — Sammydox Nigeria",
+    description:
+      "Walkaround video of yellow SAT passenger tricycle (Keke) imported by Sammydox Resources Nigeria Limited showing windshield, canopy, and passenger cabin.",
+    thumbnailUrl: [`${ORIGIN}/images/sat-passenger-tricycle-yellow-factory.jpg`],
+    contentUrl: `${ORIGIN}/videos/keke-inspection-1.mp4`,
+    uploadDate: "2026-12-05T00:00:00+01:00",
+    publisher: { "@id": `${ORIGIN}/#organization` },
+  },
+  {
+    "@type": "VideoObject",
+    name: "Yellow SAT Passenger Tricycle Factory Floor Inspection",
+    description:
+      "Factory floor quality inspection and cabin check of commercial yellow SAT passenger tricycles before shipment to Nigeria.",
+    thumbnailUrl: [`${ORIGIN}/images/sat-passenger-tricycle-warehouse.jpg`],
+    contentUrl: `${ORIGIN}/videos/keke-inspection-2.mp4`,
+    uploadDate: "2026-12-05T00:00:00+01:00",
+    publisher: { "@id": `${ORIGIN}/#organization` },
+  },
+  {
+    "@type": "VideoObject",
+    name: "Warehouse Fleet & Commercial Tricycle Stock Lineup",
+    description:
+      "Warehouse lineup of yellow SAT passenger tricycles and cargo tricycles available for wholesale, fleet, and retail buyers in Nigeria.",
+    thumbnailUrl: [`${ORIGIN}/images/sat-passenger-tricycle-warehouse.jpg`],
+    contentUrl: `${ORIGIN}/videos/keke-inspection-3.mp4`,
+    uploadDate: "2026-12-05T00:00:00+01:00",
+    publisher: { "@id": `${ORIGIN}/#organization` },
+  },
+  {
+    "@type": "VideoObject",
+    name: "Commercial SAT Tricycle Mobility & Body Finish Demo",
+    description:
+      "Detailed commercial demonstration of yellow SAT passenger tricycle body panels, tyres, and canopy build.",
+    thumbnailUrl: [`${ORIGIN}/images/sat-passenger-tricycle-yellow-factory.jpg`],
+    contentUrl: `${ORIGIN}/videos/keke-inspection-4.mp4`,
+    uploadDate: "2026-12-05T00:00:00+01:00",
+    publisher: { "@id": `${ORIGIN}/#organization` },
+  },
+];
+
 const ROUTES = [
   {
     path: "/",
@@ -218,6 +261,7 @@ const ROUTES = [
           inLanguage: "en-NG",
           publisher: { "@id": `${ORIGIN}/#organization` },
         },
+        ...VIDEO_OBJECTS_JSONLD,
       ],
     },
     bodyHtml: `

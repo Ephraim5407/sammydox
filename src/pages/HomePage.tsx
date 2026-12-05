@@ -17,6 +17,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import {
   buildFaqJsonLd,
   buildOrganizationJsonLd,
+  buildVideoObjectsJsonLd,
   buildWebSiteJsonLd,
 } from "../lib/seo";
 import { Button } from "../components/ui/Button";
@@ -63,6 +64,7 @@ export function HomePage() {
       buildOrganizationJsonLd(),
       buildWebSiteJsonLd(),
       buildFaqJsonLd(HOME_FAQS),
+      ...buildVideoObjectsJsonLd(),
     ],
   });
 
