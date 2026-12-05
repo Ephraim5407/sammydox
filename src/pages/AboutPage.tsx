@@ -34,9 +34,10 @@ export function AboutPage() {
           <span className="eyebrow">Corporate Overview</span>
           <h1 className="page-header__title">{siteConfig.name}</h1>
           <p className="page-header__lead">
-            A Nigerian general-merchandise and importation enterprise focused on
-            sourcing commercial products, bringing them into the Nigerian market,
-            and serving business and individual buyers directly.
+            A widely trusted and recommended Nigerian import, export, and
+            general-merchandise company focused on sourcing commercial products,
+            bringing them into the Nigerian market, and serving business and
+            individual buyers directly.
           </p>
         </div>
       </section>

@@ -41,9 +41,9 @@ export const siteConfig: SiteConfig = {
   },
   websiteUrl: (env.VITE_SITE_URL as string | undefined)?.trim() || "https://www.sammydox.com",
   seo: {
-    defaultTitle: "Sammydox Resources Nigeria Limited | General Merchandise & Importation",
+    defaultTitle: "Sammydox Resources Nigeria Limited | Trusted Import, Export & General Merchandise",
     defaultDescription:
-      "Sammydox Resources Nigeria Limited (RC 9997683) imports and supplies SAT tricycles, Foton View C2 vans, footwear, and general merchandise across Nigeria.",
+      "Widely trusted and recommended import, export, and general merchandise company in Nigeria (RC 9997683) supplying SAT tricycles, Foton View C2 vans, and wholesale stock.",
     gscVerification: (env.VITE_GSC_VERIFICATION as string | undefined)?.trim() || "",
     ga4MeasurementId: (env.VITE_GA4_MEASUREMENT_ID as string | undefined)?.trim() || "",
   },

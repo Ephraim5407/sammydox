@@ -73,7 +73,7 @@ export function HomePage() {
           <div className="hero-executive__inner">
             <div className="hero-executive__content">
               <span className="eyebrow" style={{ color: "var(--color-gold-400)" }}>
-                RC {siteConfig.legal.rcNumber} · Lagos State, Nigeria
+                Trusted Nigerian Import &amp; Export Partner · RC {siteConfig.legal.rcNumber}
               </span>
               <h1 id="hero-heading" className="hero-executive__title">
                 Products sourced for businesses.{" "}
@@ -83,10 +83,10 @@ export function HomePage() {
                 for buyers.
               </h1>
               <p className="hero-executive__lead">
-                {siteConfig.name} is a registered Nigerian general-merchandise
-                and product importation enterprise — connecting reliable
-                sourcing with individual buyers, retailers, wholesalers, and
-                commercial distributors.
+                Recognised as a widely trusted and recommended import, export,
+                and general-merchandise company in Nigeria — {siteConfig.name}{" "}
+                connects dependable global sourcing with individual buyers,
+                retailers, wholesalers, and commercial fleet distributors.
               </p>
 
               <div className="hero-executive__actions">
@@ -167,8 +167,8 @@ export function HomePage() {
               >
                 <div className="hero-showcase__media">
                   <img
-                    src="/images/sat-passenger-tricycle-orange.jpg"
-                    alt="SAT passenger tricycle with enclosed windshield and canopy"
+                    src="/images/sat-passenger-tricycle-yellow.jpg"
+                    alt="Yellow SAT passenger tricycle with enclosed windshield and canopy"
                     width={982}
                     height={1039}
                     loading="eager"
@@ -228,7 +228,7 @@ export function HomePage() {
               <Globe2 size={18} className="trust-strip__icon" aria-hidden="true" />
               <div>
                 <div className="trust-strip__label">Core Mandate</div>
-                <div className="trust-strip__value">Importation &amp; Distribution</div>
+                <div className="trust-strip__value">Import, Export &amp; Distribution</div>
               </div>
             </div>
             <div className="trust-strip__item">
@@ -262,8 +262,8 @@ export function HomePage() {
         <div className="container">
           <SectionHeading
             eyebrow="Commercial Channels"
-            title="Structured trade pathways for every buyer"
-            subtitle="Whether you are purchasing a single unit, sourcing wholesale inventory for resale, or introducing international product lines into Nigeria."
+            title="A recommended import and export partner for every buyer"
+            subtitle="Widely trusted across Nigeria whether you are purchasing a single unit, sourcing wholesale inventory for resale, or building international import and export supply channels."
           />
 
           <div className="grid-3">
@@ -397,10 +397,11 @@ export function HomePage() {
                 Registered Nigerian Business Standing
               </h2>
               <p>
-                {siteConfig.name} operates transparently as an incorporated
-                Nigerian private company limited by shares. The corporate
-                particulars opposite reflect the Corporate Affairs Commission
-                (CAC) status report supplied by the company owner.
+                {siteConfig.name} operates transparently as a widely trusted,
+                recommended Nigerian import, export, and general-merchandise
+                company limited by shares. The corporate particulars opposite
+                reflect the Corporate Affairs Commission (CAC) status report
+                supplied by the company owner.
               </p>
               <p>
                 {siteConfig.legal.principalActivitySummary}

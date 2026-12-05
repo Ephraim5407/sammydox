@@ -41,9 +41,9 @@ export function WholesalePage() {
           <span className="eyebrow">Trade &amp; Commercial Buyers</span>
           <h1 className="page-header__title">Wholesale &amp; Distribution</h1>
           <p className="page-header__lead">
-            Sammydox serves wholesalers, distributors, retailers, and fleet
-            buyers seeking dependable merchandise sourcing and direct commercial
-            supply in Nigeria.
+            A widely trusted and recommended Nigerian import, export, and
+            wholesale company serving distributors, retailers, and fleet buyers
+            seeking dependable merchandise sourcing and direct commercial supply.
           </p>
           <div className="page-header__actions">
             <WhatsAppButton

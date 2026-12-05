@@ -40,9 +40,10 @@ export function SourcingPage() {
           <span className="eyebrow">International &amp; Domestic Supply</span>
           <h1 className="page-header__title">Sourcing &amp; Importation</h1>
           <p className="page-header__lead">
-            Sammydox imports commercial products into Nigeria and builds direct
-            trading relationships with manufacturers, exporters, and verified
-            product suppliers.
+            Recognised as a widely trusted and recommended import and export
+            company in Nigeria — Sammydox brings commercial products into the
+            country and builds direct trading relationships with manufacturers,
+            exporters, and verified international suppliers.
           </p>
           <div className="page-header__actions">
             <WhatsAppButton

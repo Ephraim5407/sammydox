@@ -15,12 +15,12 @@ export const PRODUCTS: Product[] = [
       "Passenger tricycle with enclosed front windshield, dual side mirrors, canopy cover, and passenger cabin.",
     description:
       "Three-wheeled passenger tricycle (SAT Keke) featuring a front windshield with wiper, dual side mirrors, enclosed canopy frame, and passenger seating cabin. Available for individual buyers, fleet operators, dealers, and wholesale enquiries.",
-    image: "/images/sat-passenger-tricycle-orange.jpg",
-    imageAlt: "SAT passenger tricycle in orange finish with black canopy and front windshield",
+    image: "/images/sat-passenger-tricycle-yellow.jpg",
+    imageAlt: "SAT passenger tricycle in yellow finish with black canopy and front windshield",
     gallery: [
       {
-        src: "/images/sat-passenger-tricycle-orange.jpg",
-        alt: "Orange SAT passenger tricycle three-quarter exterior view",
+        src: "/images/sat-passenger-tricycle-yellow.jpg",
+        alt: "Yellow SAT passenger tricycle three-quarter exterior view",
       },
       {
         src: "/images/sat-passenger-tricycle-yellow-front.jpg",

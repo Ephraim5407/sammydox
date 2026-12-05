@@ -128,7 +128,7 @@ const PRODUCTS_DATA = [
     slug: "sat-passenger-tricycle",
     name: "SAT Passenger Tricycle (Keke)",
     category: "Passenger & Cargo Vehicles",
-    image: "/images/sat-passenger-tricycle-orange.jpg",
+    image: "/images/sat-passenger-tricycle-yellow.jpg",
     short:
       "Passenger tricycle with enclosed front windshield, dual side mirrors, canopy cover, and passenger cabin.",
     desc:
@@ -190,9 +190,9 @@ const ROUTES = [
   {
     path: "/",
     file: "index.html",
-    title: `${COMPANY_NAME} | General Merchandise & Importation`,
+    title: `${COMPANY_NAME} | Trusted Import, Export & General Merchandise`,
     description:
-      "Sammydox Resources Nigeria Limited (RC 9997683) imports and supplies SAT tricycles, Foton View C2 vans, footwear, and general merchandise across Nigeria.",
+      "Widely trusted and recommended import, export, and general merchandise company in Nigeria (RC 9997683) supplying SAT tricycles, Foton View C2 vans, and wholesale stock.",
     ogImage: "/images/foton-view-c2-front.jpg",
     ogType: "website",
     jsonLd: {
@@ -213,7 +213,7 @@ const ROUTES = [
     bodyHtml: `
       <main>
         <h1>Products sourced for businesses. Access made easier for buyers.</h1>
-        <p>${COMPANY_NAME} (CAC RC ${RC_NUMBER}) is a registered Nigerian general-merchandise and product importation enterprise serving individual buyers, retailers, wholesalers, fleet operators, and international suppliers.</p>
+        <p>${COMPANY_NAME} (CAC RC ${RC_NUMBER}) is a widely trusted and recommended Nigerian import, export, and general-merchandise company serving individual buyers, retailers, wholesalers, fleet operators, and international suppliers.</p>
         <section>
           <h2>Featured Products &amp; Merchandise</h2>
           <ul>
