@@ -62,10 +62,12 @@ export function App() {
     }, 480);
 
     const removeTimer = window.setTimeout(() => {
+      document.documentElement.classList.remove("js-loading");
       setPreloaderState("done");
     }, 760);
 
     return () => {
+      document.documentElement.classList.remove("js-loading");
       window.clearTimeout(fadeTimer);
       window.clearTimeout(removeTimer);
     };

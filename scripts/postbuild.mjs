@@ -426,6 +426,49 @@ const ROUTES = [
   })),
 ];
 
+const CRITICAL_LOADER_STYLE = `<style id="sammydox-critical-loader">
+  html.js-loading, html.js-loading body { background: #07172d; margin: 0; overflow: hidden; }
+  .seo-prerender { font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; background: #f6f7fa; padding: 2rem; max-width: 960px; margin: 0 auto; line-height: 1.6; }
+  .seo-prerender a { color: #0b2240; margin-right: 1rem; }
+  html.js-loading .seo-prerender { opacity: 0; pointer-events: none; }
+  .static-preloader { display: none; }
+  html.js-loading .static-preloader {
+    position: fixed; inset: 0; z-index: 9998;
+    display: flex; align-items: center; justify-content: center;
+    background: #07172d; color: #ffffff;
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, sans-serif;
+  }
+  .static-preloader__core { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+  .static-preloader__lockup { display: flex; align-items: center; gap: 0.9rem; }
+  .static-preloader__logo-frame {
+    width: 56px; height: 48px; border-radius: 8px; background: #ffffff;
+    display: flex; align-items: center; justify-content: center; padding: 4px;
+  }
+  .static-preloader__logo-frame img { width: 46px; height: 38px; object-fit: contain; display: block; }
+  .static-preloader__text { display: flex; flex-direction: column; gap: 2px; }
+  .static-preloader__name { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.1; }
+  .static-preloader__sub { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #94a3b8; }
+  .static-preloader__track { position: relative; width: 210px; height: 2px; border-radius: 9999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .static-preloader__bar { position: absolute; inset-block: 0; left: 0; width: 45%; border-radius: 9999px; background: linear-gradient(90deg, #d4940a, #f4cc6b); animation: sammydoxStaticSweep 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+  @keyframes sammydoxStaticSweep { 0% { transform: translateX(-110%); } 100% { transform: translateX(240%); } }
+</style>
+<script>if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("js-loading"); }</script>`;
+
+const STATIC_PRELOADER_HTML = `<div class="static-preloader" aria-hidden="true">
+  <div class="static-preloader__core">
+    <div class="static-preloader__lockup">
+      <div class="static-preloader__logo-frame">
+        <img src="/images/sammydox-logo.png" alt="" width="46" height="38" />
+      </div>
+      <div class="static-preloader__text">
+        <span class="static-preloader__name">${SHORT_NAME}</span>
+        <span class="static-preloader__sub">Resources Nigeria Limited</span>
+      </div>
+    </div>
+    <div class="static-preloader__track"><div class="static-preloader__bar"></div></div>
+  </div>
+</div>`;
+
 for (const route of ROUTES) {
   const canonicalUrl = `${ORIGIN}${route.path}`;
   const ogImageUrl = `${ORIGIN}${route.ogImage}`;
@@ -475,10 +518,10 @@ for (const route of ROUTES) {
     /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:image" content="${ogImageUrl}" />`
   );
-  html = html.replace("</head>", `    ${jsonLdScript}\n  </head>`);
+  html = html.replace("</head>", `    ${jsonLdScript}\n    ${CRITICAL_LOADER_STYLE}\n  </head>`);
   html = html.replace(
     '<div id="root"></div>',
-    `<div id="root">${NAV_HTML}${route.bodyHtml}${FOOTER_HTML}</div>`
+    `<div id="root">${STATIC_PRELOADER_HTML}<div class="seo-prerender">${NAV_HTML}${route.bodyHtml}${FOOTER_HTML}</div></div>`
   );
 
   const outPath = path.join(distDir, route.file);
