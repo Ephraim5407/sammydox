@@ -24,6 +24,8 @@ import { SectionHeading } from "../components/ui/SectionHeading";
 import { ProductGrid } from "../components/products/ProductGrid";
 import { WhatsAppButton } from "../components/conversion/WhatsAppButton";
 import { EnquiryCTA } from "../components/conversion/EnquiryCTA";
+import { TradeFlowAnimation } from "../components/ui/TradeFlowAnimation";
+import { MediaShowcase } from "../components/ui/MediaShowcase";
 
 const HOME_FAQS = [
   {
@@ -85,8 +87,9 @@ export function HomePage() {
               <p className="hero-executive__lead">
                 Recognised as a widely trusted and recommended import, export,
                 and general-merchandise company in Nigeria — {siteConfig.name}{" "}
-                connects dependable global sourcing with individual buyers,
-                retailers, wholesalers, and commercial fleet distributors.
+                imports primarily into Nigeria while operating worldwide to
+                connect global manufacturers with individual buyers, retailers,
+                wholesalers, and commercial fleet distributors.
               </p>
 
               <div className="hero-executive__actions">
@@ -167,10 +170,10 @@ export function HomePage() {
               >
                 <div className="hero-showcase__media">
                   <img
-                    src="/images/sat-passenger-tricycle-yellow.jpg"
-                    alt="Yellow SAT passenger tricycle with enclosed windshield and canopy"
-                    width={982}
-                    height={1039}
+                    src="/images/sat-passenger-tricycle-yellow-factory.jpg"
+                    alt="Yellow SAT passenger tricycle under factory inspection with enclosed windshield and canopy"
+                    width={1280}
+                    height={960}
                     loading="eager"
                   />
                 </div>
@@ -234,8 +237,8 @@ export function HomePage() {
             <div className="trust-strip__item">
               <FileCheck2 size={18} className="trust-strip__icon" aria-hidden="true" />
               <div>
-                <div className="trust-strip__label">Jurisdiction</div>
-                <div className="trust-strip__value">Lagos State, Nigeria</div>
+                <div className="trust-strip__label">Primary Market &amp; Reach</div>
+                <div className="trust-strip__value">Nigeria · Worldwide Trade</div>
               </div>
             </div>
           </div>
@@ -255,6 +258,23 @@ export function HomePage() {
             }
           />
           <ProductGrid products={featuredProducts} columns={2} />
+        </div>
+      </section>
+
+      <section className="section" aria-label="Global import and export logistics">
+        <div className="container">
+          <TradeFlowAnimation />
+        </div>
+      </section>
+
+      <section className="section section--surface" aria-labelledby="inspection-media-heading">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Live Verification"
+            title="Factory & Warehouse Unit Inspection"
+            subtitle="Watch real walkaround and warehouse inspection videos of our imported yellow SAT passenger tricycles, commercial fleet units, and ready stock."
+          />
+          <MediaShowcase />
         </div>
       </section>
 

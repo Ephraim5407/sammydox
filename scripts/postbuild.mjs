@@ -128,7 +128,7 @@ const PRODUCTS_DATA = [
     slug: "sat-passenger-tricycle",
     name: "SAT Passenger Tricycle (Keke)",
     category: "Passenger & Cargo Vehicles",
-    image: "/images/sat-passenger-tricycle-yellow.jpg",
+    image: "/images/sat-passenger-tricycle-yellow-factory.jpg",
     short:
       "Passenger tricycle with enclosed front windshield, dual side mirrors, canopy cover, and passenger cabin.",
     desc:
@@ -163,6 +163,16 @@ const PRODUCTS_DATA = [
       "Mixed range of athletic sneakers, casual footwear, loafers, and sandals for retail or bulk buyers.",
     desc:
       "Assorted footwear selection spanning athletic sneakers, casual trainers, dress shoes, loafers, and sandals. Enquire directly to confirm current stock grading, sizes, and wholesale or retail availability.",
+  },
+  {
+    slug: "tricycle-tyres-spare-parts",
+    name: "Tricycle Tyres & Commercial Spare Parts",
+    category: "Passenger & Cargo Vehicles",
+    image: "/images/tricycle-tyres-pallet.jpg",
+    short:
+      "Heavy-duty new tricycle tyres stacked on warehouse pallets for retail, fleet maintenance, and wholesale supply.",
+    desc:
+      "Commercial-grade three-wheeler tyres imported in palletised bulk quantities for passenger and cargo tricycles. Available for fleet operators, spare-parts dealers, and wholesale distributors across Nigeria.",
   },
   {
     slug: "sat-keke-branded-cap",

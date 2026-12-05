@@ -15,12 +15,16 @@ export const PRODUCTS: Product[] = [
       "Passenger tricycle with enclosed front windshield, dual side mirrors, canopy cover, and passenger cabin.",
     description:
       "Three-wheeled passenger tricycle (SAT Keke) featuring a front windshield with wiper, dual side mirrors, enclosed canopy frame, and passenger seating cabin. Available for individual buyers, fleet operators, dealers, and wholesale enquiries.",
-    image: "/images/sat-passenger-tricycle-yellow.jpg",
-    imageAlt: "SAT passenger tricycle in yellow finish with black canopy and front windshield",
+    image: "/images/sat-passenger-tricycle-yellow-factory.jpg",
+    imageAlt: "Yellow SAT passenger tricycle under factory inspection with enclosed windshield and canopy",
     gallery: [
       {
-        src: "/images/sat-passenger-tricycle-yellow.jpg",
-        alt: "Yellow SAT passenger tricycle three-quarter exterior view",
+        src: "/images/sat-passenger-tricycle-yellow-factory.jpg",
+        alt: "Yellow SAT passenger tricycle factory inspection three-quarter view",
+      },
+      {
+        src: "/images/sat-passenger-tricycle-warehouse.jpg",
+        alt: "Yellow SAT passenger tricycles and cargo units lined up in warehouse",
       },
       {
         src: "/images/sat-passenger-tricycle-yellow-front.jpg",
@@ -120,6 +124,28 @@ export const PRODUCTS: Product[] = [
     availability: "enquire",
     audience: ["individual", "retailer", "wholesaler", "distributor"],
     featured: true,
+    verifiedByOwner: false,
+  },
+  {
+    id: "tricycle-tyres-spare-parts",
+    slug: "tricycle-tyres-spare-parts",
+    name: "Tricycle Tyres & Commercial Spare Parts",
+    category: "Passenger & Cargo Vehicles",
+    shortDescription:
+      "Heavy-duty new tricycle tyres stacked on warehouse pallets for retail, fleet maintenance, and wholesale supply.",
+    description:
+      "Commercial-grade three-wheeler tyres imported in palletised bulk quantities for passenger and cargo tricycles. Available for fleet operators, spare-parts dealers, and wholesale distributors across Nigeria.",
+    image: "/images/tricycle-tyres-pallet.jpg",
+    imageAlt: "Stacks of new commercial tricycle tyres on warehouse pallets",
+    gallery: [
+      {
+        src: "/images/tricycle-tyres-pallet.jpg",
+        alt: "Palletised stacks of new commercial tricycle tyres in warehouse",
+      },
+    ],
+    availability: "enquire",
+    audience: ["individual", "retailer", "wholesaler", "distributor"],
+    featured: false,
     verifiedByOwner: false,
   },
   {

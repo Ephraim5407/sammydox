@@ -16,6 +16,7 @@ import { ProductGrid } from "../components/products/ProductGrid";
 import { WhatsAppButton } from "../components/conversion/WhatsAppButton";
 import { Button } from "../components/ui/Button";
 import { SectionHeading } from "../components/ui/SectionHeading";
+import { MediaShowcase } from "../components/ui/MediaShowcase";
 import { NotFoundPage } from "./NotFoundPage";
 
 const AUDIENCE_LABELS: Record<string, string> = {
@@ -182,6 +183,19 @@ export function ProductDetailPage() {
           </div>
         </div>
       </section>
+
+      {product.slug === "sat-passenger-tricycle" && (
+        <section className="section section--surface" aria-label="Unit inspection videos">
+          <div className="container">
+            <SectionHeading
+              eyebrow="Video Inspection"
+              title="Factory & Warehouse Walkaround"
+              subtitle="Review live video inspections of our yellow SAT passenger tricycles before enquiring."
+            />
+            <MediaShowcase />
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="section section--surface" aria-label="Related products">
