@@ -39,7 +39,7 @@ export const siteConfig: SiteConfig = {
     tiktok: (env.VITE_SOCIAL_TIKTOK as string | undefined)?.trim() || "",
     youtube: (env.VITE_SOCIAL_YOUTUBE as string | undefined)?.trim() || "",
   },
-  websiteUrl: (env.VITE_SITE_URL as string | undefined)?.trim() || "",
+  websiteUrl: (env.VITE_SITE_URL as string | undefined)?.trim() || "https://www.sammydox.com",
   seo: {
     defaultTitle: "Sammydox Resources Nigeria Limited | General Merchandise & Importation",
     defaultDescription:
