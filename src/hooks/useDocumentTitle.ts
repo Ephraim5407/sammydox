@@ -84,7 +84,9 @@ export function useDocumentTitle({
     }
 
     const origin = getCanonicalOrigin();
-    const canonicalUrl = origin ? `${origin}${path}` : "";
+    const normalizedPath =
+      path === "/" ? "/" : path.endsWith("/") ? path : `${path}/`;
+    const canonicalUrl = origin ? `${origin}${normalizedPath}` : "";
     const resolvedImage = ogImage || siteConfig.assets.logo;
     const ogImageUrl = origin ? `${origin}${resolvedImage}` : resolvedImage;
     const resolvedAlt = ogImageAlt || `${siteConfig.name} — ${title}`;

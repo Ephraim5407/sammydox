@@ -230,7 +230,7 @@ const ROUTES = [
       </main>`,
   },
   {
-    path: "/products",
+    path: "/products/",
     file: "products/index.html",
     title: `Products | ${COMPANY_NAME}`,
     description:
@@ -260,7 +260,7 @@ const ROUTES = [
       </main>`,
   },
   {
-    path: "/wholesale-distribution",
+    path: "/wholesale-distribution/",
     file: "wholesale-distribution/index.html",
     title: `Wholesale & Distribution | ${COMPANY_NAME}`,
     description:
@@ -285,7 +285,7 @@ const ROUTES = [
       </main>`,
   },
   {
-    path: "/sourcing-importation",
+    path: "/sourcing-importation/",
     file: "sourcing-importation/index.html",
     title: `Sourcing & Importation | ${COMPANY_NAME}`,
     description:
@@ -309,7 +309,7 @@ const ROUTES = [
       </main>`,
   },
   {
-    path: "/about",
+    path: "/about/",
     file: "about/index.html",
     title: `About | ${COMPANY_NAME}`,
     description:
@@ -334,7 +334,7 @@ const ROUTES = [
       </main>`,
   },
   {
-    path: "/contact",
+    path: "/contact/",
     file: "contact/index.html",
     title: `Contact | ${COMPANY_NAME}`,
     description:
@@ -359,7 +359,7 @@ const ROUTES = [
       </main>`,
   },
   {
-    path: "/privacy",
+    path: "/privacy/",
     file: "privacy/index.html",
     title: `Privacy Notice | ${COMPANY_NAME}`,
     description:
@@ -383,7 +383,7 @@ const ROUTES = [
       </main>`,
   },
   ...PRODUCTS_DATA.map((p) => ({
-    path: `/products/${p.slug}`,
+    path: `/products/${p.slug}/`,
     file: `products/${p.slug}/index.html`,
     title: `${p.name} | ${SHORT_NAME}`,
     description: p.short,
@@ -434,9 +434,12 @@ for (const route of ROUTES) {
   )}</script>`;
 
   let html = templateHtml;
+  const isRootFallback = route.path === "/";
   html = html.replace(
     /<title>[\s\S]*?<\/title>/i,
-    `<title>${escapeHtml(route.title)}</title>\n    <link rel="canonical" href="${canonicalUrl}" />`
+    isRootFallback
+      ? `<title>${escapeHtml(route.title)}</title>`
+      : `<title>${escapeHtml(route.title)}</title>\n    <link rel="canonical" href="${canonicalUrl}" />`
   );
   html = html.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
@@ -444,7 +447,9 @@ for (const route of ROUTES) {
   );
   html = html.replace(
     /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:type" content="${route.ogType}" />\n    <meta property="og:url" content="${canonicalUrl}" />`
+    isRootFallback
+      ? `<meta property="og:type" content="${route.ogType}" />`
+      : `<meta property="og:type" content="${route.ogType}" />\n    <meta property="og:url" content="${canonicalUrl}" />`
   );
   html = html.replace(
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
