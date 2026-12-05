@@ -192,7 +192,7 @@ const ROUTES = [
     file: "index.html",
     title: `${COMPANY_NAME} | General Merchandise & Importation`,
     description:
-      "Discover Sammydox Resources Nigeria Limited (RC 9997683), a registered Nigerian general-merchandise and importation business serving business buyers and individual customers.",
+      "Sammydox Resources Nigeria Limited (RC 9997683) imports and supplies SAT tricycles, Foton View C2 vans, footwear, and general merchandise across Nigeria.",
     ogImage: "/images/foton-view-c2-front.jpg",
     ogType: "website",
     jsonLd: {

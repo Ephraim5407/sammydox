@@ -43,7 +43,7 @@ export const siteConfig: SiteConfig = {
   seo: {
     defaultTitle: "Sammydox Resources Nigeria Limited | General Merchandise & Importation",
     defaultDescription:
-      "Discover Sammydox Resources Nigeria Limited, a Nigerian general-merchandise and importation business serving business buyers and individual customers.",
+      "Sammydox Resources Nigeria Limited (RC 9997683) imports and supplies SAT tricycles, Foton View C2 vans, footwear, and general merchandise across Nigeria.",
     gscVerification: (env.VITE_GSC_VERIFICATION as string | undefined)?.trim() || "",
     ga4MeasurementId: (env.VITE_GA4_MEASUREMENT_ID as string | undefined)?.trim() || "",
   },
