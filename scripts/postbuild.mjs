@@ -231,7 +231,7 @@ const ROUTES = [
   },
   {
     path: "/products",
-    file: "products.html",
+    file: "products/index.html",
     title: `Products | ${COMPANY_NAME}`,
     description:
       "Browse commercial vehicles, passenger and cargo tricycles, footwear, and branded merchandise from Sammydox Resources Nigeria Limited.",
@@ -261,7 +261,7 @@ const ROUTES = [
   },
   {
     path: "/wholesale-distribution",
-    file: "wholesale-distribution.html",
+    file: "wholesale-distribution/index.html",
     title: `Wholesale & Distribution | ${COMPANY_NAME}`,
     description:
       "Discuss wholesale product supply, retail restocking, fleet vehicles, and distribution opportunities in Nigeria with Sammydox Resources Nigeria Limited.",
@@ -286,7 +286,7 @@ const ROUTES = [
   },
   {
     path: "/sourcing-importation",
-    file: "sourcing-importation.html",
+    file: "sourcing-importation/index.html",
     title: `Sourcing & Importation | ${COMPANY_NAME}`,
     description:
       "Sammydox Resources Nigeria Limited imports products into Nigeria and welcomes enquiries from manufacturers, exporters, and international suppliers.",
@@ -310,7 +310,7 @@ const ROUTES = [
   },
   {
     path: "/about",
-    file: "about.html",
+    file: "about/index.html",
     title: `About | ${COMPANY_NAME}`,
     description:
       "Learn about Sammydox Resources Nigeria Limited (RC 9997683), a registered Nigerian general-merchandise and importation company serving business and individual buyers.",
@@ -335,7 +335,7 @@ const ROUTES = [
   },
   {
     path: "/contact",
-    file: "contact.html",
+    file: "contact/index.html",
     title: `Contact | ${COMPANY_NAME}`,
     description:
       "Contact Sammydox Resources Nigeria Limited by phone (+33 6 45 08 61 72), WhatsApp, or email for product enquiries, wholesale quotations, and supplier introductions.",
@@ -360,7 +360,7 @@ const ROUTES = [
   },
   {
     path: "/privacy",
-    file: "privacy.html",
+    file: "privacy/index.html",
     title: `Privacy Notice | ${COMPANY_NAME}`,
     description:
       "Privacy notice explaining how the Sammydox Resources Nigeria Limited website handles enquiries and external links.",
@@ -384,7 +384,7 @@ const ROUTES = [
   },
   ...PRODUCTS_DATA.map((p) => ({
     path: `/products/${p.slug}`,
-    file: `products/${p.slug}.html`,
+    file: `products/${p.slug}/index.html`,
     title: `${p.name} | ${SHORT_NAME}`,
     description: p.short,
     ogImage: p.image,
